@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Borshon Kabir — Cinematic Documentary Video Editor</title>
-  <meta name="description" content="Cinematic documentary video editing — storytelling, motion graphics, map animation, and sound design." />
+  <meta name="description" content="Cinematic documentary editing — pacing, motion graphics, map animation, sound design." />
   <meta name="theme-color" content="#0b0c10" />
 
   <!-- Font -->
@@ -14,18 +14,21 @@
 
   <style>
     :root{
-      --bg:#0b0c10;
-      --bg2:#0f111a;
-      --card:rgba(255,255,255,.06);
-      --card2:rgba(255,255,255,.04);
-      --stroke:rgba(255,255,255,.10);
+      --bg:#07080d;
+      --bg2:#0b0c12;
       --text:#e9eef7;
-      --muted:rgba(233,238,247,.72);
-      --soft:rgba(233,238,247,.55);
-      --gold:#f5c542; /* muted gold */
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --muted:rgba(233,238,247,.70);
+      --soft:rgba(233,238,247,.52);
+      --stroke:rgba(255,255,255,.10);
+      --stroke2:rgba(255,255,255,.08);
+      --card:rgba(255,255,255,.045);
+      --card2:rgba(255,255,255,.03);
+      --gold:#f5c542;
+      --gold2:rgba(245,197,66,.22);
+      --shadow:0 24px 90px rgba(0,0,0,.62);
+      --shadow2:0 16px 55px rgba(0,0,0,.55);
       --radius:22px;
-      --max:1080px;
+      --max:1180px;
     }
 
     *{box-sizing:border-box}
@@ -34,438 +37,665 @@
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--text);
-      background: radial-gradient(1200px 700px at 20% 0%, rgba(245,197,66,.10), transparent 55%),
-                  radial-gradient(900px 520px at 90% 10%, rgba(110,231,255,.10), transparent 50%),
-                  linear-gradient(180deg, var(--bg), var(--bg2));
+      background:
+        radial-gradient(1200px 700px at 25% 0%, rgba(245,197,66,.12), transparent 60%),
+        radial-gradient(1100px 650px at 90% 10%, rgba(110,231,255,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
       overflow-x:hidden;
     }
 
-    a{color:inherit; text-decoration:none}
-    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 90px}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 0 18px 90px;}
+
+    /* Subtle moving light (premium feel) */
+    .ambient{
+      position:fixed;
+      inset:-180px;
+      pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 40% 20%, rgba(245,197,66,.09), transparent 60%),
+        radial-gradient(920px 560px at 70% 70%, rgba(110,231,255,.08), transparent 62%);
+      filter: blur(24px);
+      opacity:.85;
+      animation: drift 10s ease-in-out infinite alternate;
+      z-index:-1;
+    }
+    @keyframes drift{
+      0%{transform:translate3d(-18px,-12px,0) scale(1)}
+      100%{transform:translate3d(18px,12px,0) scale(1.02)}
+    }
+
+    /* NAV */
     .nav{
       display:flex; align-items:center; justify-content:space-between;
-      padding:10px 0 26px;
+      padding: 18px 0 10px;
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,8,13,.72), rgba(7,8,13,.25));
+      border-bottom:1px solid rgba(255,255,255,.06);
     }
     .brand{
-      display:flex; gap:10px; align-items:center;
-      letter-spacing:.12em; text-transform:uppercase; font-size:12px; color:var(--soft);
+      display:flex; align-items:center; gap:10px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:12px;
+      color:rgba(233,238,247,.62);
+      padding: 10px 0;
     }
     .dot{
       width:10px;height:10px;border-radius:999px;background:var(--gold);
-      box-shadow:0 0 0 6px rgba(245,197,66,.15);
+      box-shadow:0 0 0 8px rgba(245,197,66,.14);
     }
-    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
     .pill{
-      border:1px solid var(--stroke);
+      border:1px solid rgba(255,255,255,.10);
       background:rgba(255,255,255,.03);
       padding:9px 12px;
       border-radius:999px;
       font-size:13px;
       color:var(--muted);
-      transition:.2s ease;
+      transition:.18s ease;
     }
-    .pill:hover{transform:translateY(-1px); color:var(--text); border-color:rgba(245,197,66,.35)}
+    .pill:hover{transform:translateY(-1px); color:var(--text); border-color:rgba(245,197,66,.32)}
 
-    /* HERO */
-    .hero{
-      margin-top:10px;
-      padding:30px 0 22px;
-      display:grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap:20px;
+    /* HERO (Lovable-like) */
+    header.hero{
+      min-height: 92vh;
+      display:flex;
+      flex-direction:column;
       align-items:center;
-    }
-    @media (max-width: 860px){
-      .hero{grid-template-columns:1fr; gap:16px}
-    }
-    .cardHero{
-      border:1px solid var(--stroke);
-      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-      padding:26px 22px;
+      justify-content:center;
+      text-align:center;
+      padding: 44px 0 12px;
       position:relative;
-      overflow:hidden;
     }
-    .cardHero:before{
-      content:"";
-      position:absolute; inset:-2px;
-      background: radial-gradient(700px 280px at 10% 10%, rgba(245,197,66,.22), transparent 60%),
-                  radial-gradient(600px 260px at 90% 30%, rgba(110,231,255,.18), transparent 55%);
-      opacity:.6;
-      pointer-events:none;
-      filter: blur(2px);
-    }
-    .heroInner{position:relative; z-index:1}
-    .kicker{
-      display:inline-flex; align-items:center; gap:10px;
-      color:var(--muted);
-      font-size:13px;
-      letter-spacing:.06em;
-      text-transform:uppercase;
-    }
-    .kicker span{
-      padding:6px 10px;
-      border:1px solid rgba(245,197,66,.25);
-      border-radius:999px;
-      background:rgba(245,197,66,.08);
-      color:rgba(245,197,66,.95);
-    }
-    h1{
-      margin:14px 0 8px;
-      font-size:44px;
-      line-height:1.06;
-      letter-spacing:-.04em;
-    }
-    @media (max-width:520px){ h1{font-size:36px} }
-    .role{
-      font-size:16px;
-      color:var(--muted);
-      margin:0 0 14px;
-    }
-    .role strong{color:rgba(245,197,66,.95); font-weight:600}
-    .desc{margin:0; color:var(--soft); line-height:1.6; font-size:14.5px; max-width:62ch}
-    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
-    .btn{
-      display:inline-flex; align-items:center; gap:10px;
-      padding:11px 14px;
-      border-radius:12px;
-      border:1px solid var(--stroke);
-      background:rgba(255,255,255,.04);
-      color:var(--text);
-      font-size:14px;
-      transition:.2s ease;
-    }
-    .btn:hover{transform:translateY(-1px); border-color:rgba(245,197,66,.35)}
-    .btn.primary{
-      background:rgba(245,197,66,.12);
-      border-color:rgba(245,197,66,.28);
-    }
-    .btn.primary:hover{background:rgba(245,197,66,.16)}
-    .tiny{font-size:12.5px; color:var(--muted); margin-top:10px}
-    .tiny a{color:rgba(245,197,66,.95); text-decoration:underline; text-underline-offset:3px}
 
-    /* Portrait */
-    .portraitCard{
-      border:1px solid var(--stroke);
-      background:rgba(255,255,255,.03);
-      border-radius:var(--radius);
-      padding:18px;
-      box-shadow:var(--shadow);
+    .heroTopKicker{
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      font-size: 12px;
+      color: rgba(233,238,247,.55);
+      margin-bottom: 18px;
     }
-    .portrait{
-      width:100%;
-      aspect-ratio: 1 / 1;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.10);
-      background:
-        radial-gradient(420px 220px at 40% 10%, rgba(245,197,66,.16), transparent 55%),
-        radial-gradient(360px 200px at 80% 40%, rgba(110,231,255,.12), transparent 55%),
-        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+
+    .avatar{
+      width:118px;
+      height:118px;
+      border-radius:999px;
+      border:1px solid rgba(245,197,66,.35);
+      background: rgba(245,197,66,.10);
+      box-shadow: var(--shadow2);
       display:grid;
       place-items:center;
       overflow:hidden;
       position:relative;
+      margin-bottom: 20px;
     }
-    .portrait img{
-      width:100%; height:100%; object-fit:cover;
-      filter: contrast(1.02) saturate(1.02);
-      transform:scale(1.02);
-    }
-    .portraitHint{
-      margin-top:12px;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.45;
-    }
-    .portraitHint code{
-      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color:rgba(245,197,66,.95);
-      background:rgba(245,197,66,.10);
-      padding:2px 6px;
-      border-radius:8px;
-      border:1px solid rgba(245,197,66,.18);
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:999px;
+      transform: scale(1.02);
     }
 
-    /* Sections */
-    section{padding:36px 0}
-    .sectionTitle{
-      display:flex; align-items:baseline; justify-content:space-between;
-      gap:12px; margin-bottom:16px;
+    .heroLine{
+      width: 52px;
+      height: 2px;
+      background: rgba(245,197,66,.70);
+      border-radius: 99px;
+      margin: 10px 0 22px;
+      box-shadow: 0 0 0 8px rgba(245,197,66,.08);
     }
-    h2{
+
+    .heroName{
       margin:0;
-      font-size:20px;
-      letter-spacing:-.02em;
+      font-size: clamp(54px, 7.4vw, 120px);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 0 28px 80px rgba(0,0,0,.55);
     }
-    .sub{color:var(--muted); font-size:13.5px}
+    .heroName .white{color: rgba(233,238,247,.95);}
+    .heroName .gold{color: var(--gold);}
+
+    .heroSubtitle{
+      margin-top: 16px;
+      letter-spacing:.28em;
+      text-transform:uppercase;
+      font-size: 12px;
+      color: rgba(233,238,247,.55);
+    }
+
+    .heroMiniLine{
+      margin-top: 22px;
+      font-size: 11px;
+      letter-spacing:.30em;
+      text-transform:uppercase;
+      color: rgba(233,238,247,.45);
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      justify-content:center;
+    }
+    .heroMiniLine:before, .heroMiniLine:after{
+      content:"";
+      width: 70px;
+      height: 1px;
+      background: rgba(245,197,66,.22);
+      display:inline-block;
+    }
+
+    .heroCtas{
+      margin-top: 26px;
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(233,238,247,.92);
+      font-size: 14px;
+      transition: .18s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .btn:hover{transform: translateY(-2px); border-color: rgba(245,197,66,.35);}
+    .btn.primary{
+      border-color: rgba(245,197,66,.30);
+      background: rgba(245,197,66,.12);
+    }
+    .btn.primary:hover{background: rgba(245,197,66,.16);}
+
+    .explore{
+      margin-top: 34px;
+      font-size: 11px;
+      letter-spacing: .30em;
+      text-transform: uppercase;
+      color: rgba(233,238,247,.50);
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+      transition: .18s ease;
+    }
+    .explore:hover{transform: translateY(-1px); color: rgba(233,238,247,.85); border-color: rgba(245,197,66,.25);}
+
+    /* Section titles (Lovable-like) */
+    section{padding: 64px 0;}
+    .sectionHead{
+      text-align:center;
+      margin: 0 auto 22px;
+      max-width: 900px;
+    }
+    .sectionKicker{
+      font-size: 11px;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+      color: rgba(245,197,66,.80);
+      margin-bottom: 10px;
+    }
+    .sectionTitle{
+      margin:0;
+      font-size: clamp(34px, 4.2vw, 56px);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .sectionTitle:after{
+      content:"";
+      display:block;
+      width: 46px;
+      height: 2px;
+      margin: 16px auto 0;
+      background: rgba(245,197,66,.65);
+      border-radius: 99px;
+    }
+    .sectionSub{
+      margin: 14px auto 0;
+      color: rgba(233,238,247,.55);
+      max-width: 80ch;
+      font-size: 14px;
+      line-height: 1.65;
+    }
 
     /* Cards grid */
     .grid{
       display:grid;
       grid-template-columns: repeat(12, 1fr);
-      gap:14px;
+      gap: 16px;
+      margin-top: 26px;
     }
     .card{
       grid-column: span 6;
-      border:1px solid var(--stroke);
-      background:linear-gradient(180deg, var(--card), var(--card2));
-      border-radius:18px;
-      padding:16px 16px 15px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.38);
-      transition: .2s ease;
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border-radius: 18px;
+      padding: 18px;
       position:relative;
       overflow:hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
+      transition: .18s ease;
     }
-    .card:hover{transform:translateY(-2px); border-color:rgba(245,197,66,.35)}
-    @media (max-width: 760px){
-      .card{grid-column: span 12}
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(500px 220px at 12% 0%, rgba(245,197,66,.12), transparent 55%),
+        radial-gradient(520px 240px at 90% 30%, rgba(110,231,255,.10), transparent 58%);
+      opacity:.6;
+      filter: blur(8px);
+      pointer-events:none;
+      transition: .18s ease;
     }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(245,197,66,.26);
+      box-shadow: var(--shadow2);
+    }
+    .card:hover:before{opacity:.85}
+    .cardInner{position:relative; z-index:1;}
+
     .cardTop{
-      display:flex; align-items:center; justify-content:space-between; gap:10px;
-      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .tag{
-      font-size:11.5px;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      color:rgba(245,197,66,.92);
-      border:1px solid rgba(245,197,66,.20);
-      background:rgba(245,197,66,.08);
-      padding:6px 10px;
-      border-radius:999px;
-      white-space:nowrap;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(245,197,66,.88);
+      border: 1px solid rgba(245,197,66,.22);
+      background: rgba(245,197,66,.08);
+      padding: 7px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .icon{
-      width:34px;height:34px;border-radius:12px;
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(255,255,255,.04);
-      display:grid; place-items:center;
-      color:rgba(233,238,247,.82);
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      display:grid;
+      place-items:center;
+      color: rgba(233,238,247,.86);
+      font-size: 16px;
     }
-    .card h3{margin:0 0 8px; font-size:16px}
-    .card p{margin:0; color:var(--muted); font-size:13.8px; line-height:1.55}
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: rgba(233,238,247,.92);
+    }
+    .card p{
+      margin:0;
+      color: rgba(233,238,247,.60);
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
 
-    /* Portfolio thumbnails */
+    /* Portfolio grid (Lovable-like) */
     .work{
       display:grid;
       grid-template-columns: repeat(12, 1fr);
-      gap:14px;
+      gap: 16px;
+      margin-top: 26px;
     }
     .workItem{
-      grid-column: span 6;
-      border-radius:18px;
+      grid-column: span 4;
+      border-radius: 18px;
       overflow:hidden;
-      border:1px solid var(--stroke);
-      background:rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
       position:relative;
-      min-height:210px;
-      box-shadow: 0 12px 36px rgba(0,0,0,.45);
-      transition:.2s ease;
+      min-height: 220px;
+      box-shadow: 0 14px 46px rgba(0,0,0,.55);
+      transition: .18s ease;
     }
-    .workItem:hover{transform:translateY(-2px); border-color:rgba(245,197,66,.35)}
-    @media (max-width: 760px){
-      .workItem{grid-column: span 12}
+    .workItem.wide{ grid-column: span 5; }
+    .workItem.smallWide{ grid-column: span 7; }
+
+    .workItem:hover{
+      transform: translateY(-2px);
+      border-color: rgba(245,197,66,.26);
+      box-shadow: var(--shadow);
     }
+
     .workItem img{
-      width:100%; height:100%; object-fit:cover;
-      filter: contrast(1.05) saturate(1.02);
-      transform:scale(1.02);
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transform: scale(1.02);
+      filter: contrast(1.06) saturate(1.02);
     }
-    .overlay{
-      position:absolute; inset:0;
-      background: linear-gradient(180deg, transparent 25%, rgba(0,0,0,.65));
+
+    .workOverlay{
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.18) 10%, rgba(0,0,0,.82) 100%);
     }
+
+    .workLabel{
+      position:absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      z-index:2;
+    }
+    .workLabel .mini{
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(245,197,66,.85);
+      text-shadow: 0 10px 30px rgba(0,0,0,.55);
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .corner{
+      width: 18px; height: 18px;
+      border: 1px solid rgba(245,197,66,.45);
+      border-left: none; border-bottom:none;
+      opacity:.75;
+    }
+
     .workMeta{
-      position:absolute; left:14px; right:14px; bottom:14px;
-      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+      position:absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index:2;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
     }
     .workTitle{
-      font-weight:600; font-size:14px; letter-spacing:-.01em;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: rgba(233,238,247,.92);
+      text-shadow: 0 12px 40px rgba(0,0,0,.60);
+      line-height: 1.15;
     }
     .workNote{
-      color:rgba(233,238,247,.72);
-      font-size:12.5px;
-      margin-top:4px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: rgba(233,238,247,.62);
+      text-shadow: 0 12px 40px rgba(0,0,0,.60);
     }
     .play{
-      width:38px;height:38px;border-radius:14px;
-      border:1px solid rgba(245,197,66,.30);
-      background:rgba(245,197,66,.12);
-      display:grid; place-items:center;
-      flex:0 0 auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      border: 1px solid rgba(245,197,66,.32);
+      background: rgba(245,197,66,.12);
+      display:grid;
+      place-items:center;
+      flex: 0 0 auto;
+      box-shadow: 0 12px 40px rgba(0,0,0,.45);
     }
+
+    /* Contact layout */
+    .contactGrid .card{ grid-column: span 6; }
+    .contactGrid .card.full{ grid-column: span 12; }
 
     /* Footer */
     .footer{
-      margin-top:34px;
-      padding-top:18px;
-      border-top:1px solid rgba(255,255,255,.08);
-      color:rgba(233,238,247,.55);
-      font-size:13px;
-      display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: rgba(233,238,247,.50);
+      font-size: 13px;
     }
+    .footerName{
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(233,238,247,.70);
+    }
+    .footerName b{ color: var(--gold); font-weight: 600; }
 
     /* Reveal */
-    .reveal{opacity:0; transform: translateY(14px); transition: .6s ease}
+    .reveal{opacity:0; transform: translateY(14px); transition: .65s ease}
     .reveal.show{opacity:1; transform:none}
+    :target{scroll-margin-top: 92px;}
 
-    /* Smooth scroll offset */
-    :target{scroll-margin-top: 80px;}
+    /* Responsive */
+    @media (max-width: 980px){
+      .workItem{ grid-column: span 6; }
+      .workItem.wide, .workItem.smallWide{ grid-column: span 12; }
+    }
+    @media (max-width: 720px){
+      .card{ grid-column: span 12; }
+      .contactGrid .card{ grid-column: span 12; }
+      .heroMiniLine:before, .heroMiniLine:after{ width: 44px; }
+      .heroName{ white-space: normal; }
+    }
   </style>
 </head>
+
 <body>
+  <div class="ambient"></div>
+
   <div class="wrap">
-    <div class="nav">
+    <!-- NAV -->
+    <nav class="nav">
       <div class="brand">
         <span class="dot"></span>
         <span>Portfolio</span>
       </div>
       <div class="navlinks">
         <a class="pill" href="#services">Services</a>
-        <a class="pill" href="#work">Work</a>
+        <a class="pill" href="#portfolio">Portfolio</a>
         <a class="pill" href="#contact">Contact</a>
       </div>
-    </div>
+    </nav>
 
     <!-- HERO -->
-    <div class="hero">
-      <div class="cardHero reveal">
-        <div class="heroInner">
-          <div class="kicker"><span>Documentary • Explainer</span> Editing that feels premium</div>
-          <h1>Borshon Kabir</h1>
-          <p class="role"><strong>Cinematic Documentary Video Editor</strong> — storytelling, motion graphics, maps & sound.</p>
-          <p class="desc">
-            I craft documentary-style edits with clean pacing, cinematic visuals, and purposeful motion design.
-            My focus is clarity, emotion, and retention — without overused effects.
-          </p>
+    <header class="hero reveal" id="top">
+      <div class="heroTopKicker">CINEMATIC DOCUMENTARY VIDEO EDITOR</div>
 
-          <div class="ctaRow">
-            <!-- Replace links -->
-            <a class="btn primary" href="https://www.fiverr.com/" target="_blank" rel="noreferrer">Hire me on Fiverr</a>
-            <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
-            <a class="btn" href="#contact">Contact</a>
-          </div>
-
-          <div class="tiny">
-            Tip: Replace links + add your photo below. If you want custom domain later, you can connect <a href="#contact">borshonkabir.com</a>.
-          </div>
-        </div>
+      <!-- Put portrait.jpg in repo root (same folder as index.html) -->
+      <div class="avatar">
+        <img src="portrait.jpg" alt="Borshon Kabir"
+             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520975958225-4b94f5d55c4a?auto=format&fit=crop&w=1200&q=70';">
       </div>
 
-      <div class="portraitCard reveal">
-        <div class="portrait">
-          <!-- Replace this image later -->
-          <img src="https://images.unsplash.com/photo-1520975958225-4b94f5d55c4a?auto=format&fit=crop&w=1200&q=70" alt="Portrait placeholder">
-        </div>
-        <div class="portraitHint">
-          Replace the portrait by uploading your own image and changing the <code>img src</code> URL.<br>
-          Want a circular portrait? Tell me—I'll adjust the CSS.
-        </div>
+      <div class="heroLine"></div>
+
+      <h1 class="heroName">
+        <span class="white">BORSHON</span>
+        <span class="gold">KABIR</span>
+      </h1>
+
+      <div class="heroSubtitle">CINEMATIC DOCUMENTARY VIDEO EDITOR</div>
+      <div class="heroMiniLine">VISUAL STORYTELLING</div>
+
+      <div class="heroCtas">
+        <!-- Replace your links -->
+        <a class="btn primary" href="https://www.fiverr.com/" target="_blank" rel="noreferrer">Hire me on Fiverr</a>
+        <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
-    </div>
+
+      <a class="explore" href="#services">EXPLORE ↓</a>
+    </header>
 
     <!-- SERVICES -->
     <section id="services" class="reveal">
-      <div class="sectionTitle">
-        <h2>Services</h2>
-        <div class="sub">All samples include full storytelling, motion, maps & sound — with different emphasis.</div>
+      <div class="sectionHead">
+        <div class="sectionKicker">WHAT I DO</div>
+        <h2 class="sectionTitle">SERVICES</h2>
+        <p class="sectionSub">
+          Clean, cinematic documentary edits with strong pacing, premium visuals, and purposeful motion —
+          without overused effects.
+        </p>
       </div>
 
       <div class="grid">
         <div class="card">
-          <div class="cardTop">
-            <div class="tag">Emphasis: Narrative</div>
-            <div class="icon">🎬</div>
+          <div class="cardInner">
+            <div class="cardTop">
+              <div class="icon">▦</div>
+              <div class="tag">Cinematic Storytelling</div>
+            </div>
+            <h3>Cinematic Storytelling</h3>
+            <p>Crafting compelling narratives that captivate audiences and bring documentary stories to life with emotional depth.</p>
           </div>
-          <h3>Cinematic Storytelling</h3>
-          <p>Documentary pacing, emotional rhythm, and clear narrative flow designed to hold attention.</p>
         </div>
 
         <div class="card">
-          <div class="cardTop">
-            <div class="tag">Emphasis: Clean Edit</div>
-            <div class="icon">✂️</div>
+          <div class="cardInner">
+            <div class="cardTop">
+              <div class="icon">✂</div>
+              <div class="tag">Video Editing</div>
+            </div>
+            <h3>Video Editing</h3>
+            <p>Clean, professional editing for documentaries and explainer videos. Smooth cuts, natural pacing, and clarity without overused effects.</p>
           </div>
-          <h3>Video Editing</h3>
-          <p>Professional cuts, structure, and timing — clean, modern, and never over-effected.</p>
         </div>
 
         <div class="card">
-          <div class="cardTop">
-            <div class="tag">Emphasis: Titles</div>
-            <div class="icon">✨</div>
+          <div class="cardInner">
+            <div class="cardTop">
+              <div class="icon">✦</div>
+              <div class="tag">Motion Graphics</div>
+            </div>
+            <h3>Motion Graphics</h3>
+            <p>Minimal, cinematic motion graphics — titles, lower-thirds, callouts, and visual emphasis that supports the story.</p>
           </div>
-          <h3>Motion Graphics</h3>
-          <p>Minimal motion graphics that support the story: titles, lower thirds, callouts, stats.</p>
         </div>
 
         <div class="card">
-          <div class="cardTop">
-            <div class="tag">Emphasis: Geography</div>
-            <div class="icon">🗺️</div>
+          <div class="cardInner">
+            <div class="cardTop">
+              <div class="icon">⌖</div>
+              <div class="tag">Map Animation</div>
+            </div>
+            <h3>Map Animation</h3>
+            <p>Custom animated maps and geographic visualizations that guide viewers through journeys and locations with style.</p>
           </div>
-          <h3>Map Animation</h3>
-          <p>Animated routes, zooms, location highlights — cinematic map storytelling for docs.</p>
         </div>
       </div>
     </section>
 
-    <!-- WORK -->
-    <section id="work" class="reveal">
-      <div class="sectionTitle">
-        <h2>Selected Work</h2>
-        <div class="sub">Replace thumbnails + links with your YouTube unlisted videos.</div>
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="reveal">
+      <div class="sectionHead">
+        <div class="sectionKicker">SELECTED WORKS</div>
+        <h2 class="sectionTitle">PORTFOLIO</h2>
+        <p class="sectionSub">
+          Each project is a complete all-in-one cinematic documentary editing showcase — with different emphasis:
+          pacing, motion graphics, map animation, and sound design.
+        </p>
       </div>
 
       <div class="work">
-        <!-- Item 1 -->
+        <!-- 1 -->
         <a class="workItem" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-          <img src="https://images.unsplash.com/photo-1520975685854-8f0b7a2a3d06?auto=format&fit=crop&w=1400&q=70" alt="Work 01">
-          <div class="overlay"></div>
+          <!-- Put work1.jpg in repo root -->
+          <img src="work1.jpg" alt="Cinematic Documentary Editing Showcase"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520975685854-8f0b7a2a3d06?auto=format&fit=crop&w=1600&q=70';">
+          <div class="workOverlay"></div>
+
+          <div class="workLabel">
+            <div class="mini">PACING &amp; RHYTHM MASTERY</div>
+            <div class="corner"></div>
+          </div>
+
           <div class="workMeta">
             <div>
               <div class="workTitle">Cinematic Documentary Editing Showcase</div>
-              <div class="workNote">Emphasis: pacing • motion • maps • sound</div>
+              <div class="workNote">All-in-one • Emphasis: pacing, structure &amp; retention</div>
             </div>
             <div class="play">▶</div>
           </div>
         </a>
 
-        <!-- Item 2 -->
+        <!-- 2 -->
         <a class="workItem" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-          <img src="https://images.unsplash.com/photo-1520975899053-2a6c2ceee681?auto=format&fit=crop&w=1400&q=70" alt="Work 02">
-          <div class="overlay"></div>
+          <img src="work2.jpg" alt="Visual Storytelling Reel"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520975899053-2a6c2ceee681?auto=format&fit=crop&w=1600&q=70';">
+          <div class="workOverlay"></div>
+
+          <div class="workLabel">
+            <div class="mini">MOTION GRAPHICS &amp; TITLES</div>
+            <div class="corner"></div>
+          </div>
+
           <div class="workMeta">
             <div>
-              <div class="workTitle">Cinematic Documentary Editing Showcase</div>
-              <div class="workNote">Emphasis: clarity • rhythm • reveals</div>
+              <div class="workTitle">Visual Storytelling Reel</div>
+              <div class="workNote">All-in-one • Emphasis: titles, callouts &amp; motion</div>
             </div>
             <div class="play">▶</div>
           </div>
         </a>
 
-        <!-- Item 3 -->
+        <!-- 3 -->
         <a class="workItem" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-          <img src="https://images.unsplash.com/photo-1520975863142-1a6f1bd572a2?auto=format&fit=crop&w=1400&q=70" alt="Work 03">
-          <div class="overlay"></div>
+          <img src="work3.jpg" alt="Geographic Narrative Series"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520975901120-7c1bb95b6d80?auto=format&fit=crop&w=1600&q=70';">
+          <div class="workOverlay"></div>
+
+          <div class="workLabel">
+            <div class="mini">MAP ANIMATION &amp; TRANSITIONS</div>
+            <div class="corner"></div>
+          </div>
+
           <div class="workMeta">
             <div>
-              <div class="workTitle">Cinematic Documentary Editing Showcase</div>
-              <div class="workNote">Emphasis: titles • graphics • structure</div>
+              <div class="workTitle">Geographic Narrative Series</div>
+              <div class="workNote">All-in-one • Emphasis: maps, zooms &amp; routes</div>
             </div>
             <div class="play">▶</div>
           </div>
         </a>
 
-        <!-- Item 4 -->
-        <a class="workItem" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
-          <img src="https://images.unsplash.com/photo-1520975901120-7c1bb95b6d80?auto=format&fit=crop&w=1400&q=70" alt="Work 04">
-          <div class="overlay"></div>
+        <!-- 4 (bottom wide like your screenshot) -->
+        <a class="workItem smallWide" href="https://www.youtube.com/" target="_blank" rel="noreferrer">
+          <img src="work4.jpg" alt="Immersive Audio-Visual Experience"
+               onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520975863142-1a6f1bd572a2?auto=format&fit=crop&w=1600&q=70';">
+          <div class="workOverlay"></div>
+
+          <div class="workLabel">
+            <div class="mini">SOUND DESIGN &amp; MIXING</div>
+            <div class="corner"></div>
+          </div>
+
           <div class="workMeta">
             <div>
-              <div class="workTitle">Cinematic Documentary Editing Showcase</div>
-              <div class="workNote">Emphasis: atmosphere • sound design</div>
+              <div class="workTitle">Immersive Audio-Visual Experience</div>
+              <div class="workNote">All-in-one • Emphasis: sound design &amp; atmosphere</div>
             </div>
             <div class="play">▶</div>
           </div>
@@ -475,52 +705,43 @@
 
     <!-- CONTACT -->
     <section id="contact" class="reveal">
-      <div class="sectionTitle">
-        <h2>Contact</h2>
-        <div class="sub">Fast reply • Clear communication • Professional delivery</div>
+      <div class="sectionHead">
+        <div class="sectionKicker">LET’S WORK</div>
+        <h2 class="sectionTitle">CONTACT</h2>
+        <p class="sectionSub">Fast reply • Clear communication • Professional delivery</p>
       </div>
 
-      <div class="grid">
-        <div class="card" style="grid-column: span 7;">
-          <div class="cardTop">
-            <div class="tag">Email</div>
-            <div class="icon">📩</div>
-          </div>
-          <h3>Let’s work</h3>
-          <p>
-            Email: <a href="mailto:yourmail@example.com" style="color:rgba(245,197,66,.95); text-decoration:underline; text-underline-offset:3px;">yourmail@example.com</a><br>
-            Or message me on Fiverr for quick orders.
-          </p>
-          <div class="ctaRow" style="margin-top:14px;">
-            <a class="btn primary" href="https://www.fiverr.com/" target="_blank" rel="noreferrer">Open Fiverr</a>
-            <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
-          </div>
-        </div>
+      <div class="grid contactGrid">
+        <div class="card full">
+          <div class="cardInner">
+            <div class="cardTop">
+              <div class="icon">✉</div>
+              <div class="tag">Email</div>
+            </div>
+            <h3>Get in touch</h3>
+            <p>
+              Email: <a href="mailto:yourmail@example.com" style="color:rgba(245,197,66,.95); text-decoration:underline; text-underline-offset:3px;">yourmail@example.com</a><br>
+              Or message me on Fiverr for quick orders.
+            </p>
 
-        <div class="card" style="grid-column: span 5;">
-          <div class="cardTop">
-            <div class="tag">Focus</div>
-            <div class="icon">✅</div>
+            <div class="heroCtas" style="margin-top:16px;">
+              <a class="btn primary" href="https://www.fiverr.com/" target="_blank" rel="noreferrer">Open Fiverr</a>
+              <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+              <a class="btn" href="#top">Back to top</a>
+            </div>
           </div>
-          <h3>What I deliver</h3>
-          <p>
-            • Documentary pacing & structure<br>
-            • Motion graphics & clean titles<br>
-            • Map animation & visual clarity<br>
-            • Sound balance & cinematic feel
-          </p>
         </div>
+      </div>
+
+      <div class="footer">
+        <div class="footerName">BORSHON <b>KABIR</b></div>
+        <div>© <span id="year"></span> All Rights Reserved</div>
       </div>
     </section>
-
-    <div class="footer">
-      <div>© <span id="year"></span> Borshon Kabir</div>
-      <div>Built with GitHub Pages • Dark cinematic portfolio</div>
-    </div>
   </div>
 
   <script>
-    // Reveal on scroll
+    // Smooth reveal on scroll
     const items = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver((entries)=>{
       entries.forEach(e=>{
